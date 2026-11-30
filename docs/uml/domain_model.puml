@@ -1,0 +1,38 @@
+@startuml
+title Equipment Loan System - Domain Model
+hide methods
+hide circle
+
+class Student {
+  studentID
+  studentName
+  gradLevel
+  status
+}
+
+class EquipmentType {
+  name
+  description
+}
+
+class EquipmentItem {
+  itemID
+  status
+}
+
+class Loan {
+  loanID
+  requestDate
+  checkoutDate
+  dueDate
+  returnDate
+  status
+}
+
+Student "1" -- "0..*" Loan : makes >
+Loan "0..*" -- "1" EquipmentItem : for >
+EquipmentType "1" -- "1..*" EquipmentItem : describes >
+
+note "An item has at most one\nApproved or CheckedOut loan at a time" as N1
+N1 .. EquipmentItem
+@enduml
