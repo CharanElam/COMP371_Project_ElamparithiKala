@@ -1,9 +1,9 @@
 package ca.ufv.comp371.equipmentloan.domain.state;
 
+import java.time.LocalDate;
+
 import ca.ufv.comp371.equipmentloan.domain.Loan;
 import ca.ufv.comp371.equipmentloan.domain.LoanStatus;
-
-import java.time.LocalDate;
 
 public interface LoanState {
     void checkOut(Loan loan, LocalDate today, int loanDays);
@@ -11,7 +11,7 @@ public interface LoanState {
     LoanStatus status();
     boolean isActive();
 
-    /** Rebuilds the state object from the status text saved in MongoDB. */
+    //Rebuilds the state object from the status text saved in MongoDB.
     static LoanState fromStatus(LoanStatus status) {
         return switch (status) {
             case APPROVED -> new ApprovedState();

@@ -1,8 +1,8 @@
 package ca.ufv.comp371.equipmentloan.domain;
 
-import ca.ufv.comp371.equipmentloan.domain.state.LoanState;
-
 import java.time.LocalDate;
+
+import ca.ufv.comp371.equipmentloan.domain.state.LoanState;
 
 public class Loan {
     private final String loanID;
@@ -29,11 +29,11 @@ public class Loan {
         this.state = state;
     }
 
-    // ---- actions: Loan does not decide, it delegates to its current state ----
+    //actions: Loan does not decide, it delegates to its current state
     public void checkOut(LocalDate today, int loanDays) { state.checkOut(this, today, loanDays); }
     public void returnItem(LocalDate today) { state.returnItem(this, today); }
 
-    // ---- queries ----
+    //queries
     public LoanStatus getStatus() { return state.status(); }
     public boolean isActive() { return state.isActive(); }
 
@@ -41,7 +41,7 @@ public class Loan {
         return getStatus() == LoanStatus.CHECKED_OUT && dueDate != null && today.isAfter(dueDate);
     }
 
-    // ---- helpers called by the state classes ----
+    //helpers called by the state classes to update the loan's data
     public void setState(LoanState newState) { this.state = newState; }
     public void recordCheckout(LocalDate checkout, LocalDate due) {
         this.checkoutDate = checkout;

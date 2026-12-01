@@ -15,19 +15,19 @@ public class EquipmentItem {
     public String getTypeID() { return typeID; }
     public ItemStatus getStatus() { return status; }
 
-    /** Available -> Reserved (loan approved). */
+    // Available -> Reserved (loan approved).
     public void reserve() {
         require(ItemStatus.AVAILABLE, "reserve");
         status = ItemStatus.RESERVED;
     }
 
-    /** Reserved -> OnLoan (student collects the item). */
+    // Reserved -> OnLoan (student collects the item).
     public void checkOut() {
         require(ItemStatus.RESERVED, "check out");
         status = ItemStatus.ON_LOAN;
     }
 
-    /** OnLoan -> Available (item returned). */
+    // OnLoan -> Available (item returned).
     public void release() {
         require(ItemStatus.ON_LOAN, "release");
         status = ItemStatus.AVAILABLE;
