@@ -1,0 +1,130 @@
+@startuml
+title Equipment Loan System - Design Class Diagram
+skinparam classAttributeIconSize 0
+hide empty members
+
+package ui {
+  class ConsoleMenu
+}
+
+package service {
+  class LoanService {
+    - clock : Clock
+    + requestLoan(studentID : String, typeID : String) : Loan
+    + checkOut(loanID : String) : Loan
+    + returnItem(loanID : String) : Loan
+  }
+  class EquipmentService {
+    + addEquipmentType(name : String, description : String) : EquipmentType
+    + addEquipmentItem(itemID : String, typeID : String) : EquipmentItem
+    + searchAvailable() : List<EquipmentItem>
+  }
+}
+
+package rule {
+  interface BorrowingRule {
+    + maxActiveLoans() : int
+    + loanDays() : int
+  }
+  class UndergraduateRule
+  class PostgraduateRule
+  class BorrowingRuleSelector {
+    + ruleFor(level : GradLevel) : BorrowingRule
+  }
+}
+
+package domain {
+  class Student {
+    - studentID : String
+    - studentName : String
+    - gradLevel : GradLevel
+    - status : StudentStatus
+    + isActive() : boolean
+  }
+  class EquipmentType {
+    - typeID : String
+    - name : String
+    - description : String
+  }
+  class EquipmentItem {
+    - itemID : String
+    - typeID : String
+    - status : ItemStatus
+    + reserve() : void
+    + checkOut() : void
+    + release() : void
+  }
+  class Loan {
+    - loanID : String
+    - studentID : String
+    - itemID : String
+    - requestDate : LocalDate
+    - checkoutDate : LocalDate
+    - dueDate : LocalDate
+    - returnDate : LocalDate
+    - rejectionReason : String
+    - state : LoanState
+    + checkOut(today : LocalDate, loanDays : int) : void
+    + returnItem(today : LocalDate) : void
+    + getStatus() : LoanStatus
+    + isActive() : boolean
+    + isOverdue(today : LocalDate) : boolean
+  }
+}
+
+package domain.state {
+  interface LoanState {
+    + checkOut(loan : Loan, today : LocalDate, loanDays : int) : void
+    + returnItem(loan : Loan, today : LocalDate) : void
+    + status() : LoanStatus
+    + isActive() : boolean
+  }
+  class ApprovedState
+  class CheckedOutState
+  class ReturnedState
+  class RejectedState
+}
+
+package repository {
+  interface LoanRepository {
+    + findByID(id : String) : Optional<Loan>
+    + findByStudentID(id : String) : List<Loan>
+    + save(l : Loan) : void
+  }
+  interface StudentRepository
+  interface EquipmentItemRepository
+  interface EquipmentTypeRepository
+}
+
+package persistence.mongo {
+  class MongoLoanRepository
+}
+
+ConsoleMenu --> LoanService
+ConsoleMenu --> EquipmentService
+
+LoanService --> LoanRepository
+LoanService --> StudentRepository
+LoanService --> EquipmentItemRepository
+LoanService --> BorrowingRuleSelector
+EquipmentService --> EquipmentItemRepository
+EquipmentService --> EquipmentTypeRepository
+
+BorrowingRule <|.. UndergraduateRule
+BorrowingRule <|.. PostgraduateRule
+BorrowingRuleSelector --> BorrowingRule
+
+Loan o--> "1" LoanState : state
+LoanState <|.. ApprovedState
+LoanState <|.. CheckedOutState
+LoanState <|.. ReturnedState
+LoanState <|.. RejectedState
+
+LoanRepository <|.. MongoLoanRepository
+
+note bottom of persistence.mongo
+  Each repository interface has a MongoDB
+  implementation (MongoStudentRepository, etc.)
+  and an in-memory version used in unit tests.
+end note
+@enduml

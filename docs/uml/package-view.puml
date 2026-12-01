@@ -1,0 +1,29 @@
+@startuml
+title Equipment Loan System - Architecture / Package View
+skinparam packageStyle rectangle
+
+package "ui\n(presentation)" as ui
+package "service\n(application)" as service
+package "rule\n(Strategy)" as rule
+package "domain\n(+ domain.state: State)" as domain
+package "repository\n(interfaces)" as repo
+package "persistence.mongo\n(MongoDB implementations)" as mongo
+database "MongoDB" as db
+
+ui --> service
+service --> rule
+service --> domain
+service --> repo
+rule --> domain
+repo --> domain
+mongo ..|> repo : implements
+mongo --> domain
+mongo --> db
+
+note right of repo
+  Service depends only on repository
+  interfaces; MongoDB can be swapped
+  for in-memory (tests) without
+  changing the service.
+end note
+@enduml
