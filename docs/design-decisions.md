@@ -2,7 +2,7 @@
 
 | Decision | Alternatives considered | Decision | Reason |
 |---|---|---|---|
-| User interface | Console, JavaFX | Console | Keeps time on modelling, architecture and behaviour; a GUI earns no extra credit |
+| User interface | Console, JavaFX | Console | Keeps time on modelling, architecture and behaviour |
 | Borrowing limits by student level | if/else on level in the service; Strategy | Strategy (BorrowingRule) | Limits and loan length vary by level and are used in both Request Loan and Check Out; a new level adds a class, not more conditionals |
 | Loan lifecycle rules | status enum with if checks; State | State (LoanState) | Allowed actions depend on loan status; each state class holds its own rules and blocks illegal transitions |
 | Item status | State; enum | Enum (ItemStatus) | Item states have no rules of their own; the loan drives them, so State would be over-engineering |
