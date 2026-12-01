@@ -1,0 +1,43 @@
+@startuml
+title UC-1 Request Loan - Sequence Diagram
+autonumber
+actor Student
+participant ":ConsoleMenu" as UI
+participant ":LoanService" as LS
+participant ":StudentRepository" as SR
+participant ":EquipmentItemRepository" as IR
+participant ":LoanRepository" as LR
+participant ":BorrowingRuleSelector" as SEL
+participant "rule:BorrowingRule" as RULE
+
+Student -> UI : choose "Request loan"\n(studentID, typeID)
+UI -> LS : requestLoan(studentID, typeID)
+LS -> SR : findByID(studentID)
+SR --> LS : student
+LS -> IR : findFirstAvailableByType(typeID)
+IR --> LS : item (or empty)
+
+alt no available item (2a)
+  LS --> UI : throw "currently unavailable"
+  UI --> Student : show message
+else item found
+  LS -> LR : findByStudentID(studentID)
+  LR --> LS : existingLoans
+  LS -> SEL : ruleFor(student.gradLevel)
+  SEL --> LS : rule
+  LS -> RULE : maxActiveLoans()
+  RULE --> LS : limit
+
+  alt not active (3a) / overdue loan (4a) / limit reached (5a)
+    create participant "loan:Loan" as L
+    LS -> L : new Loan(..., RejectedState, reason)
+    LS -> LR : save(loan)
+  else all rules pass
+    LS -> L : new Loan(..., ApprovedState)
+    LS -> LR : save(loan)
+    LS -> IR : item.reserve(); save(item)
+  end
+  LS --> UI : loan
+  UI --> Student : show loan ID and status
+end
+@enduml

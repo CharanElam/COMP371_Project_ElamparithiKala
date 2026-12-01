@@ -1,0 +1,16 @@
+@startuml
+title Loan - State Diagram
+hide empty description
+
+[*] --> Rejected : request loan\n[a rule fails (BR-1, BR-2 or BR-3)]
+[*] --> Approved : request loan\n[all rules pass] / item -> Reserved
+Approved --> CheckedOut : check out /\nset checkoutDate, dueDate;\nitem -> OnLoan
+CheckedOut --> Returned : return /\nset returnDate;\nitem -> Available
+Rejected --> [*]
+Returned --> [*]
+
+note right of CheckedOut
+  Overdue is derived, not a state:
+  CheckedOut and today > dueDate
+end note
+@enduml
