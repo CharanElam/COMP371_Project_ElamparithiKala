@@ -69,6 +69,9 @@ package domain {
     + getStatus() : LoanStatus
     + isActive() : boolean
     + isOverdue(today : LocalDate) : boolean
+    + setState(s : LoanState) : void
+    + recordCheckout(checkout : LocalDate, due : LocalDate) : void
+    + recordReturn(returned : LocalDate) : void
   }
 }
 
@@ -78,6 +81,7 @@ package domain.state {
     + returnItem(loan : Loan, today : LocalDate) : void
     + status() : LoanStatus
     + isActive() : boolean
+    + {static} fromStatus(s : LoanStatus) : LoanState
   }
   class ApprovedState
   class CheckedOutState
