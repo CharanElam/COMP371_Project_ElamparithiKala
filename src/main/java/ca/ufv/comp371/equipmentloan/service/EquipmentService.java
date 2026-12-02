@@ -37,4 +37,9 @@ public class EquipmentService {
     public List<EquipmentItem> searchAvailable() {
         return itemRepo.findByStatus(ItemStatus.AVAILABLE);
     }
+
+    // Lets the UI show the available equipment types.
+    public List<EquipmentType> listTypes() {
+        return typeRepo.findAll();
+    }
 }
