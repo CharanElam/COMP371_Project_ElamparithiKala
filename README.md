@@ -41,25 +41,31 @@ mvn compile
 
 ## Run the application
 
-<< Confirm after Main is written. Expected command: >>
+Start the app from the project root, so the program can find `config/mongodb.properties`:
 
 ```
 mvn compile exec:java
 ```
 
-Run it from the project root, so the program can find `config/mongodb.properties`.
+On the first run, the program loads sample data into MongoDB: 3 equipment types (Laptop, Camera, Arduino Kit), 5 items (LAP-001, LAP-002, CAM-001, ARD-001, ARD-002) and 3 students:
 
-<< Sample data: describe what Main loads on first run (sample students and equipment). >>
+| Student ID | Name | Level | Status |
+|---|---|---|---|
+| S1001 | Alex Kim | Undergraduate | Active |
+| S1002 | Priya Shah | Postgraduate | Active |
+| S1003 | Sam Lee | Undergraduate | Inactive |
+
+Sample data is loaded only when the database has no equipment types, so data from earlier runs is kept.
+
+Menu options: 1 search available equipment, 2 request a loan, 3 check out, 4 return, 5 add an equipment item, 0 exit. Note the loan ID shown when a loan is approved, because check out and return need it.
 
 ## Run the automated tests
-
-<< Confirm after the tests are written. Expected command: >>
 
 ```
 mvn test
 ```
 
-The tests use in-memory repositories, so they need no database or credentials.
+The tests use in-memory repositories, so they need no database or credentials. They cover borrowing rules BR-1 to BR-4 (including the overdue rule, using a fixed clock) and the loan state rule that blocks a second check out.
 
 ## Features
 
@@ -110,6 +116,7 @@ Source code is in `src/main/java/ca/ufv/comp371/equipmentloan/`, organized into 
 ## Known limitations
 
 - An approved loan that is never collected stays Approved, and its item stays Reserved. Automatic expiry and cancellation are out of scope.
+- The menu has no "list loans" option, so lab staff need the loan ID (shown when the loan is approved) to check out or return an item.
 - Not included: priority by year of study or program, waiting queues, fines, notifications, login and passwords.
 
 ## Contribution declaration
@@ -123,8 +130,8 @@ Individual project. See `contribution-declaration.pdf` in the submission package
 - [x] Scope, use cases, UML diagrams, decision record
 - [x] Domain, State, Strategy, repository interfaces, in-memory repositories, services
 - [x] MongoDB repositories and config
-- [ ] Main and console menu, sample data
-- [ ] JUnit tests
-- [ ] Fill in the Run and Test sections above
+- [x] Main and console menu, sample data
+- [x] JUnit tests (run `mvn test` to confirm they pass)
+- [x] Fill in the Run and Test sections above
 - [ ] Traceability table, documentation.pdf, contribution declaration
 - [ ] Demo video link
