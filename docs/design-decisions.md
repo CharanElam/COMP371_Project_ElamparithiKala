@@ -2,13 +2,13 @@
 
 | Topic | Alternatives considered | Decision | Reason |
 |---|---|---|---|
-| User interface | Console, JavaFX | Console | Keeps time on modelling, architecture and behaviour |
-| Borrowing limits by student level | if/else on level in the service; Strategy | Strategy (BorrowingRule) | Limits and loan length vary by level and are used in both Request Loan and Check Out; a new level adds a class, not more conditionals |
-| Loan lifecycle rules | status enum with if checks; State | State (LoanState) | Allowed actions depend on loan status; each state class holds its own rules and blocks illegal transitions |
-| Item status | State; enum | Enum (ItemStatus) | Item states have no rules of their own; the loan drives them, so State would be over-engineering |
-| Item model | Quantity count per type; individual items | Individual items with unique IDs | Each item has its own status, so we know exactly which item is reserved or on loan |
-| Start of loan period | From approval; from checkout | From checkout | Fairer to students; due date is set when the item is collected |
-| Rejected requests | Do not save; save as Rejected loan | Save as Rejected | Keeps a history of why requests failed |
-| Uncollected approved loans | Auto-expiry; manual cancel; out of scope | Out of scope | Needs timers or extra workflow; documented as a known limitation |
-| Loan state persistence | Store state object; store status text | Store status text, rebuild with LoanState.fromStatus | MongoDB stores data, not behaviour |
-| Testing without a database | Mock database; in-memory repositories | In-memory repositories | Same interface as MongoDB, so tests run fast and need no credentials |
+| User interface | Console, JavaFX | Console | This project focuses on modelling and design, so a GUI is out of scope. It could be added in the future. |
+| Borrowing limits by student level | if/else on level in the service; Strategy | Strategy (BorrowingRule) | Each level's limit and loan length live in their own rule class, so LoanService does not branch on level. A third level only needs a new rule class and its limits. |
+| Loan lifecycle rules | status enum with if checks; State | State (LoanState) | With if checks, long conditionals are repeated in every method, and they must follow a strict order (approved before checked out, checked out before returned). With State, each state class holds its own rules, so the order is enforced in one place and illegal actions are blocked. |
+| Item status | State; enum | Enum (ItemStatus) | Items do not make decisions. The loan drives them: LoanService reserves, checks out and releases the item at the right stage. State classes would add extra code without adding value. |
+| Item model | Quantity count per type; individual items | Individual items with unique IDs | Each item has its own ID, so we can see when it was lent and returned. With only a count, we could only work with the whole category. |
+| Start of loan period | From approval; from checkout | From checkout | The student does not have the item between approval and collection, so the loan period starts when they check it out. This is fairer to the student. |
+| Rejected requests | Do not save; save as Rejected | Save as Rejected | Keeping them lets staff see why requests were rejected (for example, how often the borrowing limit was the reason) and use that data later. |
+| Uncollected approved loans | Auto-expiry; manual cancel; out of scope | Out of scope | Automatic expiry needs date and time handling, which would complicate an already complex project. Documented as a known limitation. |
+| Loan state persistence | Store state object; store status text | Store status text, rebuild with LoanState.fromStatus | MongoDB stores data, not behaviour, and a loan behaves differently at different times. So the status is saved as text, and the matching state object is rebuilt when the loan is loaded. |
+| Testing without a database | Mock database; in-memory repositories | In-memory repositories | LoanService depends on the repository interface, so tests can use an in-memory version. This keeps tests simple, avoids needing a cluster or data, and lets me change values easily. |
