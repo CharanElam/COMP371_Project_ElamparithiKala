@@ -1,13 +1,13 @@
 # Equipment Loan System — Scope (Checkpoint 1)
 
-## Problem Statement
-Campus labs lend equipment such as laptops, cameras and Arduino kits to students.
-Today, loans are tracked manually, so staff cannot easily tell which item is with
-which student, whether a student is eligible to borrow, or when an item is due back.
-The Equipment Loan System lets students request available equipment, applies the
-borrowing rules automatically, and lets lab staff record check-outs and returns.
-This reduces manual checking, prevents double-booking of items, and keeps a clear
-loan history.
+## Problem statement
+Some campus labs lend equipment such as laptops, cameras and Arduino kits without an efficient tracking system. A student goes to the lab staff and waits while the staff member checks each condition by hand and enters the loan on a computer. There is no quick record of which item was lent, to which student, when it was given out and when it is due.
+
+This system automates that work. A student requests a loan, and the system checks eligibility automatically and approves or rejects the request. It also sets the loan limit and the due date from the student's level (undergraduate or postgraduate). For every loan it records the item, the student, the date the loan was given out and the due date.
+
+Staff no longer enter or check anything by hand. They hand the item to the student and record the check out in one step. When the item comes back, they inspect it for damage and record the return.
+
+The primary users are students, who search for equipment and request loans, and lab staff, who hand over and receive equipment and add new items.
 
 ## Actors
 | Actor | Responsibilities |
