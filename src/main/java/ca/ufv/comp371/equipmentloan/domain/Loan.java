@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import ca.ufv.comp371.equipmentloan.domain.state.LoanState;
 
+//DOMAIN: Loan keeps its own data and passes its actions to its current state (State pattern).
 public class Loan {
     private final String loanID;
     private final String studentID;

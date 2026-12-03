@@ -9,6 +9,7 @@ import ca.ufv.comp371.equipmentloan.domain.EquipmentItem;
 import ca.ufv.comp371.equipmentloan.domain.ItemStatus;
 import ca.ufv.comp371.equipmentloan.repository.EquipmentItemRepository;
 
+//DESIGN PATTERN: Repository implementation kept in memory. Used by the unit tests, so no database is needed.
 public class InMemoryEquipmentItemRepository implements EquipmentItemRepository {
     private final Map<String, EquipmentItem> items = new LinkedHashMap<>();
 

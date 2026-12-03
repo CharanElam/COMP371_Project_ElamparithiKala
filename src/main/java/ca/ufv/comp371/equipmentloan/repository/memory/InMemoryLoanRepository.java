@@ -8,6 +8,7 @@ import java.util.Optional;
 import ca.ufv.comp371.equipmentloan.domain.Loan;
 import ca.ufv.comp371.equipmentloan.repository.LoanRepository;
 
+//DESIGN PATTERN: Repository implementation kept in memory. Used by the unit tests, so no database is needed.
 public class InMemoryLoanRepository implements LoanRepository {
     private final Map<String, Loan> loans = new LinkedHashMap<>();
 

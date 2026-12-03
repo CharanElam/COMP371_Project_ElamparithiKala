@@ -47,7 +47,7 @@ public final class Main {
                  Scanner scanner = new Scanner(System.in)) {
 
                 MongoDatabase database = client.getDatabase(config.databaseName());
-                database.runCommand(new Document("ping", 1));   // fails fast if MongoDB is unreachable
+                database.runCommand(new Document("ping", 1));   //fails fast if MongoDB is unreachable
 
                 StudentRepository students = new MongoStudentRepository(database.getCollection("students"));
                 EquipmentTypeRepository types = new MongoEquipmentTypeRepository(database.getCollection("equipment_types"));

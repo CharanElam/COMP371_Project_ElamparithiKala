@@ -35,7 +35,7 @@ public final class MongoConfig {
         try {
             return new MongoConfig(new ConnectionString(uri), database);
         } catch (IllegalArgumentException ex) {
-            // Do not print the URI: it contains the password.
+            //Do not print the URI: it contains the password.
             throw new IllegalStateException("mongodb.uri in config/mongodb.properties is not valid.");
         }
     }

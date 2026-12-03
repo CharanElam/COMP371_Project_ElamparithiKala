@@ -9,6 +9,7 @@ import java.util.Optional;
 import ca.ufv.comp371.equipmentloan.domain.EquipmentType;
 import ca.ufv.comp371.equipmentloan.repository.EquipmentTypeRepository;
 
+//DESIGN PATTERN: Repository implementation kept in memory. Used by the unit tests, so no database is needed.
 public class InMemoryEquipmentTypeRepository implements EquipmentTypeRepository {
     private final Map<String, EquipmentType> types = new LinkedHashMap<>();
 

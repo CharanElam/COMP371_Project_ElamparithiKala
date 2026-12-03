@@ -9,6 +9,7 @@ import ca.ufv.comp371.equipmentloan.domain.ItemStatus;
 import ca.ufv.comp371.equipmentloan.repository.EquipmentItemRepository;
 import ca.ufv.comp371.equipmentloan.repository.EquipmentTypeRepository;
 
+//Service layer: equipment types and items (F1 and F5).
 public class EquipmentService {
     private final EquipmentTypeRepository typeRepo;
     private final EquipmentItemRepository itemRepo;
@@ -24,7 +25,7 @@ public class EquipmentService {
         return type;
     }
 
-    // F5: registers one physical item as Available.
+    //F5: registers one physical item as Available.
     public EquipmentItem addEquipmentItem(String itemID, String typeID) {
         typeRepo.findByID(typeID)
                 .orElseThrow(() -> new IllegalArgumentException("Equipment type not found: " + typeID));
@@ -33,12 +34,12 @@ public class EquipmentService {
         return item;
     }
 
-    // F1: items a student could request.
+    //F1: items a student could request.
     public List<EquipmentItem> searchAvailable() {
         return itemRepo.findByStatus(ItemStatus.AVAILABLE);
     }
 
-    // Lets the UI show the available equipment types.
+    //Lets the UI show the available equipment types.
     public List<EquipmentType> listTypes() {
         return typeRepo.findAll();
     }

@@ -1,6 +1,6 @@
 # Design Decision Record
 
-| Decision | Alternatives considered | Decision | Reason |
+| Topic | Alternatives considered | Decision | Reason |
 |---|---|---|---|
 | User interface | Console, JavaFX | Console | Keeps time on modelling, architecture and behaviour |
 | Borrowing limits by student level | if/else on level in the service; Strategy | Strategy (BorrowingRule) | Limits and loan length vary by level and are used in both Request Loan and Check Out; a new level adds a class, not more conditionals |

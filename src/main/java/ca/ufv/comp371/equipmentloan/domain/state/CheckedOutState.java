@@ -5,6 +5,7 @@ import ca.ufv.comp371.equipmentloan.domain.LoanStatus;
 
 import java.time.LocalDate;
 
+//State pattern: CheckedOut. Return is allowed, a second check out is not.
 public class CheckedOutState implements LoanState {
     @Override
     public void checkOut(Loan loan, LocalDate today, int loanDays) {

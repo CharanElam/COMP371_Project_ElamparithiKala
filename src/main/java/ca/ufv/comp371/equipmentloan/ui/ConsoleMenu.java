@@ -111,7 +111,7 @@ public class ConsoleMenu {
         System.out.println("Added item " + item.getItemID() + " (" + type.getName() + ") as Available.");
     }
 
-    // helpers
+    //helpers
     private EquipmentType chooseType() {
         List<EquipmentType> types = equipmentService.listTypes();
         if (types.isEmpty()) {
@@ -127,7 +127,7 @@ public class ConsoleMenu {
                 return types.get(number - 1);
             }
         } catch (NumberFormatException ex) {
-            // falls through to the error below
+            //falls through to the error below
         }
         throw new IllegalArgumentException("Please enter a number from the list");
     }

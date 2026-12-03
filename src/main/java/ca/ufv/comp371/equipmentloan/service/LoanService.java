@@ -16,6 +16,11 @@ import ca.ufv.comp371.equipmentloan.repository.StudentRepository;
 import ca.ufv.comp371.equipmentloan.rule.BorrowingRule;
 import ca.ufv.comp371.equipmentloan.rule.BorrowingRuleSelector;
 
+/*
+Service layer: the loan workflow (UC-1, UC-2, F4) and the business rules BR-1 to BR-4.
+It uses the Strategy pattern (BorrowingRuleSelector) and the State pattern (Loan),
+and it only talks to storage through the repository interfaces.
+*/
 public class LoanService {
     private final StudentRepository studentRepo;
     private final EquipmentItemRepository itemRepo;
@@ -32,12 +37,12 @@ public class LoanService {
         this.clock = clock;
     }
 
-    // UC-1 Request Loan. Returns an Approved or a Rejected loan.
+    //UC-1 Request Loan. Returns an Approved or a Rejected loan.
     public Loan requestLoan(String studentID, String typeID) {
         Student student = studentRepo.findByID(studentID)
                 .orElseThrow(() -> new IllegalArgumentException("Student not found: " + studentID));
 
-        // BR-4: an Available item must exist (2a: no loan is saved)
+        //BR-4: an Available item must exist (2a: no loan is saved)
         EquipmentItem item = itemRepo.findFirstAvailableByType(typeID)
                 .orElseThrow(() -> new IllegalStateException("Currently unavailable"));
 
@@ -46,11 +51,11 @@ public class LoanService {
         BorrowingRule rule = ruleSelector.ruleFor(student.getGradLevel());
 
         String reason = null;
-        if (!student.isActive()) {                                                   // BR-1
+        if (!student.isActive()) {                                                   //BR-1
             reason = "Not eligible to borrow";
-        } else if (existing.stream().anyMatch(l -> l.isOverdue(today))) {            // BR-2
+        } else if (existing.stream().anyMatch(l -> l.isOverdue(today))) {            //BR-2
             reason = "Return your overdue item first";
-        } else if (existing.stream().filter(Loan::isActive).count() >= rule.maxActiveLoans()) { // BR-3
+        } else if (existing.stream().filter(Loan::isActive).count() >= rule.maxActiveLoans()) { //BR-3
             reason = "Borrowing limit reached";
         }
 
@@ -59,7 +64,7 @@ public class LoanService {
         if (reason != null) {
             Loan rejected = new Loan(loanID, studentID, item.getItemID(), today,
                     null, null, null, reason, new RejectedState());
-            loanRepo.save(rejected);   // item stays Available
+            loanRepo.save(rejected);   //item stays Available
             return rejected;
         }
 
@@ -71,14 +76,14 @@ public class LoanService {
         return approved;
     }
 
-    // UC-2 Check Out. The loan's state decides if this is allowed.
+    //UC-2 Check Out. The loan's state decides if this is allowed.
     public Loan checkOut(String loanID) {
         Loan loan = findLoan(loanID);
         Student student = studentRepo.findByID(loan.getStudentID())
                 .orElseThrow(() -> new IllegalStateException("Student missing for loan " + loanID));
         BorrowingRule rule = ruleSelector.ruleFor(student.getGradLevel());
 
-        loan.checkOut(LocalDate.now(clock), rule.loanDays());   // throws if not Approved
+        loan.checkOut(LocalDate.now(clock), rule.loanDays());   //throws if not Approved
         EquipmentItem item = findItem(loan.getItemID());
         item.checkOut();
 
@@ -87,10 +92,10 @@ public class LoanService {
         return loan;
     }
 
-    // F4 Return.
+    //F4 Return.
     public Loan returnItem(String loanID) {
         Loan loan = findLoan(loanID);
-        loan.returnItem(LocalDate.now(clock));                   // throws if not CheckedOut
+        loan.returnItem(LocalDate.now(clock));                   //throws if not CheckedOut
         EquipmentItem item = findItem(loan.getItemID());
         item.release();
 

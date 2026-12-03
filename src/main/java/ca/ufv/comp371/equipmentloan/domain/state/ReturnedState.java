@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import ca.ufv.comp371.equipmentloan.domain.Loan;
 import ca.ufv.comp371.equipmentloan.domain.LoanStatus;
 
+//State pattern: Returned. Nothing more can be done with this loan.
 public class ReturnedState implements LoanState {
     @Override
     public void checkOut(Loan loan, LocalDate today, int loanDays) {

@@ -55,18 +55,18 @@ class LoanServiceTest {
 
     @Test
     void approvesLoanAndReservesItem() {
-        // Arrange: done in setUp
-        // Act
+        //Arrange: done in setUp
+        //Act
         Loan loan = service.requestLoan("S1", "LAPTOP");
-        // Assert
+        //Assert
         assertEquals(LoanStatus.APPROVED, loan.getStatus());
         assertEquals(ItemStatus.RESERVED, items.findByID(loan.getItemID()).get().getStatus());
     }
 
     @Test
     void rejectsSecondLoanForUndergraduate_BR3() {
-        service.requestLoan("S1", "LAPTOP");                       // first loan uses the limit of 1
-        Loan second = service.requestLoan("S1", "LAPTOP");         // Act
+        service.requestLoan("S1", "LAPTOP");                       //first loan uses the limit of 1
+        Loan second = service.requestLoan("S1", "LAPTOP");         //Act
         assertEquals(LoanStatus.REJECTED, second.getStatus());
         assertEquals("Borrowing limit reached", second.getRejectionReason());
         assertEquals(ItemStatus.AVAILABLE, items.findByID(second.getItemID()).get().getStatus());
@@ -81,13 +81,13 @@ class LoanServiceTest {
 
     @Test
     void rejectsStudentWithOverdueLoan_BR2() {
-        // Arrange: S1 holds a laptop that was due yesterday
+        //Arrange: S1 holds a laptop that was due yesterday
         items.save(new EquipmentItem("LAP-OLD", "OLD", ItemStatus.ON_LOAN));
         loans.save(new Loan("OLD-1", "S1", "LAP-OLD", TODAY.minusDays(8),
                 TODAY.minusDays(8), TODAY.minusDays(1), null, null, new CheckedOutState()));
-        // Act
+        //Act
         Loan loan = service.requestLoan("S1", "LAPTOP");
-        // Assert
+        //Assert
         assertEquals(LoanStatus.REJECTED, loan.getStatus());
         assertEquals("Return your overdue item first", loan.getRejectionReason());
     }
@@ -95,16 +95,16 @@ class LoanServiceTest {
     @Test
     void secondCheckOutOfSameLoanIsRefused_StatePattern() {
         Loan loan = service.requestLoan("S1", "LAPTOP");
-        service.checkOut(loan.getLoanID());                        // first check out works
+        service.checkOut(loan.getLoanID());                        //first check out works
         assertThrows(IllegalStateException.class,
-                () -> service.checkOut(loan.getLoanID()));         // second is blocked by the loan's state
+                () -> service.checkOut(loan.getLoanID()));         //second is blocked by the loan's state
     }
 
     @Test
     void noAvailableItemSavesNoLoan_BR4() {
         students.save(new Student("S3", "Pat", GradLevel.POSTGRADUATE, StudentStatus.ACTIVE));
         assertThrows(IllegalStateException.class,
-                () -> service.requestLoan("S3", "CAMERA"));        // no camera exists
+                () -> service.requestLoan("S3", "CAMERA"));        //no camera exists
         assertNull(loans.findByStudentID("S3").stream().findFirst().orElse(null));
     }
 

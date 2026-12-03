@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import ca.ufv.comp371.equipmentloan.domain.Loan;
 import ca.ufv.comp371.equipmentloan.domain.LoanStatus;
 
+//State pattern: Rejected. This loan was never approved, so nothing can be done with it.
 public class RejectedState implements LoanState {
     @Override
     public void checkOut(Loan loan, LocalDate today, int loanDays) {
