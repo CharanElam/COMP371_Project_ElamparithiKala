@@ -7,7 +7,7 @@ A Java console application for a campus lab that lends equipment such as laptops
 - **Work mode:** Individual
 - **Student:** Charan Elamparithi Kala
 - **Git repository:** https://github.com/CharanElam/COMP371_Project_ElamparithiKala
-- **Demo video:** << add the link before submitting and check it opens for someone else >>
+- **Demo video:** https://youtu.be/LorlLVXD7-Q
 
 ## Requirements
 
@@ -107,11 +107,12 @@ Source code is in `src/main/java/ca/ufv/comp371/equipmentloan/`, organized into 
 
 ## Documentation
 
+- [Project documentation (PDF)](documentation.pdf)
 - [Scope and business rules](docs/scope.md)
 - [Use cases](docs/use-cases.md)
 - [Design decision record](docs/design-decisions.md)
+- [Traceability table](docs/traceability.md) (requirement, use case, classes, pattern, test, demo evidence)
 - UML diagrams (PlantUML sources in `docs/uml/`): domain model, design class diagram, sequence diagram (Request Loan), state diagram (Loan), package view
-- << `documentation.pdf` and the traceability table: add when ready >>
 
 ## Known limitations
 
@@ -122,16 +123,3 @@ Source code is in `src/main/java/ca/ufv/comp371/equipmentloan/`, organized into 
 ## Contribution declaration
 
 Individual project. See `contribution-declaration.pdf` in the submission package.
-
----
-
-## Progress (delete before submitting)
-
-- [x] Scope, use cases, UML diagrams, decision record
-- [x] Domain, State, Strategy, repository interfaces, in-memory repositories, services
-- [x] MongoDB repositories and config
-- [x] Main and console menu, sample data
-- [x] JUnit tests (run `mvn test` to confirm they pass)
-- [x] Fill in the Run and Test sections above
-- [ ] Traceability table, documentation.pdf, contribution declaration
-- [ ] Demo video link
